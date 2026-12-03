@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRO // Підготовка до усного опитування з астрономії (Copy)</title>
+<style>
+:root{--bg:#0B0E14;--cd:#121722;--tx:#F3F5F8;--mu:#9AA5B4;--ln:#262E3D;--ac:#F59E0B;--ok:#34D399;--wk:#F87171;--rp:#38BDF8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F4F5F7;--cd:#FFF;--tx:#0B0E14;--mu:#556070;--ln:#D3D9E2;--ac:#B45309;--ok:#047857;--wk:#B91C1C;--rp:#0369A1;color-scheme:light}}
+:root[data-theme=light]{--bg:#F4F5F7;--cd:#FFF;--tx:#0B0E14;--mu:#556070;--ln:#D3D9E2;--ac:#B45309;--ok:#047857;--wk:#B91C1C;--rp:#0369A1;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.m,.lb,.big{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:600;margin:0;line-height:1.15}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--ln);padding:28px 0 16px}
+h1{font-size:clamp(28px,6vw,52px);letter-spacing:-.02em;max-width:17em}h1 i{color:var(--ac);font-style:normal}
+.sub{color:var(--mu)}.bar,.tb{height:3px;background:var(--ln)}.bar b,.tb b{display:block;height:100%;background:var(--ac);width:0;transition:width .4s}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--ln)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ln);border-radius:2px;padding:8px 12px;cursor:pointer}
+button:hover,button.on{border-color:var(--ac);color:var(--ac)}
+nav button{border:0;border-bottom:2px solid transparent;white-space:nowrap;padding:14px 12px}nav button.on{border-bottom-color:var(--ac)}
+main{padding:24px 0 48px}.g{display:grid;gap:24px}@media(min-width:820px){.g{grid-template-columns:320px 1fr}}
+.c{background:var(--cd);border:1px solid var(--ln);padding:20px}
+input[type=search]{width:100%;font:inherit;background:var(--cd);color:inherit;border:1px solid var(--ln);padding:10px 12px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#ls{border-top:1px solid var(--ln);max-height:48vh;overflow:auto;margin-top:12px}@media(min-width:820px){#ls{max-height:none}}
+.it{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:10px 4px}
+.it .n{color:var(--mu)}.it.on{color:var(--ac)}.d{margin-left:auto;width:8px;height:8px;border-radius:50%;flex:none}
+.it.ok .d{background:var(--ok)}.it.rp .d{background:var(--rp)}.it.wk .d{background:var(--wk)}
+.big{font-size:52px;color:var(--ac);line-height:1}.lb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:18px 0 6px}
+.ans{font-size:18px;margin:0}.anc{border-left:2px solid var(--ac);padding-left:12px;margin:0}
+.sb.ok:hover,.sb.ok.on{border-color:var(--ok);color:var(--ok)}.sb.rp:hover,.sb.rp.on{border-color:var(--rp);color:var(--rp)}.sb.wk:hover,.sb.wk.on{border-color:var(--wk);color:var(--wk)}
+.vp{margin-top:12px}canvas,svg.v{width:100%;display:block}canvas{aspect-ratio:8/5}svg.v{max-height:460px}
+svg .e{fill:none;stroke:var(--mu);stroke-width:1.2}svg text{fill:var(--mu);font:11px ui-monospace,monospace;stroke:none}svg text.e{fill:var(--mu);stroke:none}
+.dim .e{opacity:.25}.e.hl{stroke:var(--ac);stroke-width:2.5}text.e.hl{fill:var(--ac);stroke:none}.dim .e.hl{opacity:1}.o{fill:var(--tx)!important}
+input[type=range]{width:100%;accent-color:var(--ac)}.gl{stroke:var(--ln)}#yp{fill:none;stroke:var(--ac);stroke-width:2}#ym{fill:var(--tx)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}@media(min-width:560px){.mg{grid-template-columns:repeat(8,1fr)}}
+.mb{padding:4px}.mb svg{width:100%;display:block}.md{fill:var(--ln);stroke:var(--mu);stroke-width:.8}.ml{fill:var(--tx)}
+.qo{display:block;width:100%;text-align:left;margin-bottom:8px}.qo.okb{border-color:var(--ok);color:var(--ok)}.qo.wkb{border-color:var(--wk);color:var(--wk)}
+#dt,#rec{max-width:68ch}.ans{font-size:19px;line-height:1.7}.bl{list-style:none;margin:0 0 16px;padding:0}.bl li{padding:12px 14px;margin-bottom:10px;background:var(--bg);border:1px solid var(--ln);border-left:3px solid var(--ac);font-size:18px;line-height:1.65}.bl li.sub{border:0;background:none;font-size:14px;padding:0}.k{display:inline-block;color:var(--ac);background:var(--cd);border:1px solid var(--ln);border-radius:3px;padding:0 6px;font:700 .9em ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:nowrap}.mem{display:grid;gap:10px;margin:0 0 16px}.mem div{padding:12px 14px;border:1px solid var(--ln);background:var(--bg);font-size:17px}.mem b{display:block;font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.mem .a b{color:var(--ok)}.mem .x b{color:var(--rp)}.mem .n b{color:var(--wk)}@media(min-width:700px){#v-dy .mem{grid-template-columns:repeat(3,1fr)}}.dn{height:14px;background:var(--ln);margin:10px 0}.dn b{display:block;height:100%;background:var(--ac)}
+#skc,#ov{position:fixed;inset:0;width:100%;height:100%;z-index:-1}#ov{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+header{position:relative;isolation:isolate;overflow:hidden;color:#F3F5F8;border-bottom-color:rgba(255,255,255,.12)}header #bnc{position:absolute;inset:0;width:100%;height:100%;z-index:0}header::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,14,20,.88),rgba(11,14,20,.6) 55%,rgba(11,14,20,.3))}header .w{position:relative;z-index:2}header .sub{color:#C3CBD6}header h1 i{color:#F59E0B}
+@media(max-width:700px){header::after{background:rgba(11,14,20,.78)}}
+.c,#ls,input[type=search]{background:color-mix(in srgb,var(--cd) 92%,transparent)}nav{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.th{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 18px;aspect-ratio:4/1;border-bottom:1px solid var(--ln)}
+</style></head><body>
+<header><div class="w"><div class="m lb" style="margin:0 0 10px">ASTRO // 15 ТЕМ · УСНИЙ ІСПИТ</div>
+<h1><i>ASTRO //</i> Підготовка до усного опитування з астрономії</h1>
+<p class="sub">Ядро відповіді → якір пам’яті → відповідь вголос на таймер.</p>
+<div class="m" id="pg"></div><div class="bar"><b id="pb"></b></div></div></header>
+<nav class="w" id="tabs"><button data-t="th" class="on">Теми</button><button data-t="rec">Самоперевірка</button><button data-t="vz">Схеми</button><button data-t="quiz">Міні-тест</button></nav>
+<main class="w">
+<section id="th" class="g"><div><input type="search" id="q" placeholder="Пошук по темах…"><div class="row" id="fl"></div><div id="ls"></div></div><article class="c" id="dt"></article></section>
+<section id="rec" class="c" hidden></section>
+<section id="vz" hidden>
+<div class="row"><button data-v="sp" class="on">Небесна сфера</button><button data-v="ke">2-й закон Кеплера</button><button data-v="mo">Фази Місяця</button><button data-v="yr">Рівнодення · сонцестояння</button></div>
+<div class="vp c" id="v-sp"><svg id="sph" class="v" viewBox="0 0 360 360">
+<circle class="e me" cx="180" cy="180" r="140"/><ellipse class="e hz" cx="180" cy="180" rx="140" ry="30"/>
+<ellipse class="e eq" cx="180" cy="180" rx="140" ry="30" transform="rotate(-40 180 180)"/>
+<line class="e ax" x1="90" y1="73" x2="270" y2="287"/><line class="e me" x1="180" y1="40" x2="180" y2="320" stroke-dasharray="3 4"/>
+<circle class="o" cx="180" cy="180" r="3"/>
+<text class="e me" x="188" y="36">Z зеніт</text><text class="e me" x="188" y="340">Z′ надир</text><text class="e me" x="20" y="176">N</text><text class="e me" x="334" y="176">S</text>
+<text class="e ax" x="76" y="66">P</text><text class="e ax" x="272" y="302">P′</text>
+<text class="e eq" x="292" y="86">екватор</text><text class="e hz" x="196" y="228">горизонт</text></svg>
+<div class="row" id="sb"><button data-h="sp">Небесна сфера</button><button data-h="eq">Екватор</button><button data-h="me">Меридіан</button><button data-h="ax">Вісь світу</button><button data-h="hz">Горизонт</button></div>
+<p class="ans" id="sc"></p><p class="sub m" style="font-size:12px">Вид у площині меридіана, широта місця 50°: коло — меридіан, P/P′ — полюси світу.</p></div>
+<div class="vp c" id="v-ke" hidden><canvas id="kc"></canvas><p class="m" id="kr"></p>
+<label class="m">ексцентриситет e = <b id="ev">0,60</b><input type="range" id="ei" min="0" max=".8" step=".05" value=".6"></label>
+<div class="row"><button data-pa>Пауза</button></div>
+<p class="anc">Однаковий час → однакова площа сектора. Біля Сонця сектор «широкий і короткий» — планета мчить; далеко «вузький і довгий» — планета повільна.</p></div>
+<div class="vp c" id="v-mo" hidden><div class="mg" id="mg"></div><div id="mc" style="margin-top:16px"></div><p class="anc">Північна півкуля: «Р» — росте (світла права сторона), «С» — старіє (світла ліва, дуга як «С»). Повний цикл ≈ 29,5 доби.</p></div>
+<div class="vp c" id="v-yr" hidden><svg class="v" viewBox="0 0 400 160"><line class="gl" x1="0" x2="400" y1="80" y2="80"/><line class="gl" x1="0" x2="400" y1="14.4" y2="14.4" stroke-dasharray="3 4"/><line class="gl" x1="0" x2="400" y1="145.6" y2="145.6" stroke-dasharray="3 4"/><path id="yp"/><circle id="ym" r="5" cx="86" cy="80"/>
+<text x="4" y="11">+23,4° сонцестояння</text><text x="4" y="92">0° рівнодення</text><text x="4" y="157">−23,4° сонцестояння</text></svg>
+<input type="range" id="yi" min="1" max="365" value="79"><div class="row"><button data-d="79">Весняне рівнодення</button><button data-d="172">Літнє сонцестояння</button><button data-d="265">Осіннє рівнодення</button><button data-d="355">Зимове сонцестояння</button></div>
+<p id="yo" class="ans"></p><p class="sub m" style="font-size:12px">δ — схилення Сонця (віддаль від небесного екватора). Розрахунок для широти 50°.</p></div>
+</section>
+<section id="quiz" class="c" hidden></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=i=>String(i+1).padStart(2,'0'),f2=n=>n.toFixed(2).replace('.',','),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const T=[
+['Що таке астрономія?','будова · походження · рух · розвиток · Всесвіт','Наука про будову, походження, рух і розвиток небесних тіл, їхніх систем та Всесвіту загалом.','Астро-номія — «закони зірок»: що є на небі, як воно рухається і змінюється.'],
+['Підрозділи астрономії','5 підрозділів: де? чому? з чого? звідки?','Астрометрія — положення й рухи світил, координати. Небесна механіка — рух тіл під дією тяжіння. Астрофізика — фізична природа світил. Космогонія — походження й розвиток небесних тіл. Космологія — будова й еволюція Всесвіту.','Де? — астрометрія · Чому рухається? — механіка · З чого? — астрофізика · Звідки тіла? — космогонія · Звідки Всесвіт? — космологія.'],
+['Астрологія — що це?','псевдонаука · зодіак · доля · без доказів','Псевдонаукове вчення про вплив положення планет і знаків зодіаку на долю, характер та земні події. Наукового підтвердження не має.','Астрономія вимірює й перевіряє, астрологія «передбачає» без перевірки.'],
+['Небесна сфера','уявна · довільний радіус · око в центрі · проєкція','Уявна сфера довільного радіуса з оком спостерігача в центрі, на яку проєктуються світила. Потрібна для задання координат і опису видимого руху.','Важливі лише напрями (кути), а не відстані — тому радіус довільний.'],
+['Сузір’я','ділянки неба · межі · орієнтування · 88','Ділянки зоряного неба з чіткими межами, які слугують для орієнтування. Усього 88 сузір’їв.','88 сузір’їв — стільки ж, скільки клавіш у піаніно.'],
+['Небесний екватор','велике коло · ⟂ вісь світу · ∥ земний екватор · півкулі','Велике коло небесної сфери, площина якого перпендикулярна до осі світу й паралельна земному екватору. Ділить сферу на Північну та Південну півкулі.','Земний екватор, «спроєктований» на небо.'],
+['Астрономічна одиниця','а.о. · au · Земля–Сонце · 150 млн км','Середня відстань від Землі до Сонця ≈ 150 млн км. Позначення: а.о. (au).','1 а.о. = «крок» Земля–Сонце; зручна для відстаней у Сонячній системі.'],
+['Світловий рік','відстань · світло · вакуум · юліанський рік','Одиниця відстані — шлях світла у вакуумі за 1 юліанський рік. ≈ 9,46·10¹² км; виражається також в а.о. або парсеках.','«Рік» у назві — не час, а відстань. Для зірок і галактик; а.о. — для планет.'],
+['Небесний меридіан','велике коло · полюси світу · зеніт · надир · Пн/Пд','Велике коло небесної сфери, що проходить через полюси світу, зеніт, надир і точки півночі та півдня на математичному горизонті.','Меридіан — «лінія північ–південь» на небі: полюси + зеніт + надир.'],
+['Види календарів','сонячні · місячні · місячно-сонячні','Сонячні (григоріанський) — за рухом Землі навколо Сонця. Місячні — за фазами Місяця. Місячно-сонячні — поєднують обидва цикли, додаючи додатковий місяць.','Сонце → рік · Місяць → місяць · обидва → додатковий місяць.'],
+['Сонячна і місячна доба','кульмінація · той самий меридіан · 24 год · 24 год 50 хв','Сонячна доба — проміжок між двома послідовними однойменними кульмінаціями центра Сонця на тому ж меридіані, у середньому 24 год. Місячна — те саме для центра Місяця, у середньому ≈ 24 год 50 хв.','Місяць щодня «відстає» від Сонця приблизно на 50 хв — тому його доба довша.'],
+['Закони Кеплера','1 — форма · 2 — швидкість · 3 — період','1-й: орбіта — еліпс, Сонце в одному з фокусів. 2-й: радіус-вектор за рівні проміжки часу описує рівні площі — швидше біля Сонця, повільніше далі. 3-й: T₁² / T₂² = a₁³ / a₂³.','1 — ФОРМА, 2 — ШВИДКІСТЬ, 3 — ПЕРІОД (квадрати періодів ~ куби піввісей).'],
+['Весняне і осіннє рівнодення','центр Сонця · небесний екватор · день ≈ ніч','Центр Сонця у річному русі перетинає небесний екватор; день і ніч майже зрівнюються. Весняне — 20 або 21 березня, осіннє — 22 або 23 вересня.','Рівно-день: Сонце на екваторі, δ = 0°.'],
+['Літнє і зимове сонцестояння','найбільша віддаль від екватора · макс./мін. висота','Сонце на найбільшій кутовій відстані від небесного екватора; полуденна висота максимальна (літо) чи мінімальна (зима). Літнє — 20–21 червня: найдовший день і найкоротша ніч у Північній півкулі. Зимове — 21–22 грудня: навпаки.','Сонцестояння — «крайні точки»: δ ≈ ±23,4°. Рівнодення — «середина»: δ = 0°.'],
+['Фази Місяця','8 фаз: від молодика до старого Місяця','Молодик → молодий Місяць → перша чверть → прибуваючий Місяць → повня → спадаючий Місяць → остання чверть → старий Місяць.','Північна півкуля: «Р» — росте (світла права сторона), «С» — старіє (світла ліва).']];
+const hi=s=>s.replace(/(T₁² [/] T₂² = a₁³ [/] a₂³|[0-9][0-9,.–·¹²]*(?!-й)(?: ?(?:млн км|км|год|хв|а[.]о[.]|°|березня|вересня|червня|грудня))?|а[.]о[.]|(?<![a-z])au(?![a-z])|еліпс|фокус[а-яіїєґ]*|перигелій|афелій|парсек[а-яіїєґ]*|юліанськ[а-яіїєґ]+ рік)/g,'<b class=k>$1</b>'),bl=s=>'<ul class=bl>'+s.split(/[.][ ]+(?=[А-ЯІЇЄҐ0-9])/).map(x=>'<li>'+hi(x.replace(/[.]$/,''))+'</li>').join('')+'</ul>';
+const IC=['🔭','🧩','🔮','🌐','✨','⭕','📏','💡','🧭','📅','⏱️','🪐','⚖️','☀️','🌓'];
+const X=[['Це «паспорт» усього над головою: від Місяця до скупчень галактик.','Астрономія ≠ астрологія: перша вимірює й перевіряє, друга лише «пророкує».'],['Навігатор: де (астрометрія) → чому їде (механіка) → з чого (астрофізика) → звідки тіла (космогонія) → весь Всесвіт (космологія).','Космогонія — походження тіл; космологія — Всесвіт загалом.'],['Гороскоп у газеті: нічого не вимірює й не перевіряється.','Астрологія — не «стара астрономія» і не наука: підтвердження немає.'],['Куля планетарію: зірки «намальовані» на куполі, а ви в центрі.','Сфера уявна: зірки на ній не лежать, це лише проєкція.'],['Як райони міста: кожна зірка належить «території» з межами.','Сузір’я — ділянка неба з межами, а не просто візерунок із кількох зірок.'],['Підніміть земний екватор угору — отримаєте небесний.','Екватор ⟂ осі світу; меридіан іде через полюси світу.'],['Світло від Сонця до Землі йде ≈ 8,3 хв — це і є 1 а.о.','а.о. — між планетами; світловий рік — між зірками, він значно більший.'],['Світло від Проксими Центавра йде до нас ≈ 4,2 року.','Світловий РІК — відстань, а не час; 1 св. рік ≈ 63 241 а.о.'],['Лінія «північ–південь» над головою: від обрію через зеніт до обрію.','Меридіан — через полюси світу й зеніт; екватор — ⟂ осі світу.'],['Григоріанський — календар у вас на стіні; місячні рахують від нового Місяця.','Сонячний — про рік, місячний — про місяці, змішаний додає місяць.'],['Тому Місяць сходить щодня майже на 50 хв пізніше.','Сонячна ≈ 24 год, місячна ≈ 24 год 50 хв — не навпаки.'],['Санчата: біля підніжжя (Сонця) — швидше, вгорі (далеко) — повільніше.','1-й — форма, 2-й — швидкість, 3-й — період і піввісь.'],['Двічі на рік день ≈ ніч: у березні та вересні.','Рівнодення — Сонце на екваторі; сонцестояння — найдалі від нього.'],['Влітку опівдні Сонце найвище, а день найдовший (Північна півкуля).','Сонцестояння — «зупинка» в крайній точці, а не рівність дня й ночі.'],['Місяць росте — як «Р», старіє — як «С».','Молодик (невидимий) ≠ молодий Місяць (серпик); повня — максимум світла.']];
+const mem=i=>`<div class=lb>Як легко запам’ятати</div><div class=mem><div class=a><b>Асоціація</b>${T[i][3]}</div><div class=x><b>Життєвий приклад</b>${X[i][0]}</div><div class=n><b>Не плутай</b>${X[i][1]}</div></div>`;
+const V={3:'sp',5:'sp',6:'sc',7:'sc',8:'sp',9:'dy',10:'dy',11:'ke',12:'yr',13:'yr',14:'mo'},L={ok:'Вивчив',rp:'Повторити',wk:'Слабке місце'};
+let S={},cur=0,flt='all',cv='sp',R={i:-1,tm:0};
+try{S=JSON.parse(localStorage.getItem('astro')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('astro',JSON.stringify(S))}catch(e){}};
+function set(i,v){S[i]=S[i]===v?'':v;sv();list();det();prog()}
+function prog(){const n=T.filter((_,i)=>S[i]==='ok').length,w=T.filter((_,i)=>S[i]==='wk').length;$('#pg').textContent=n+'/15 вивчено · '+w+' слабких';$('#pb').style.width=n/15*100+'%'}
+function list(){const q=$('#q').value.toLowerCase();$('#ls').innerHTML=T.map((t,i)=>[t,i]).filter(([t,i])=>(flt==='all'||(flt==='new'?!S[i]:S[i]===flt))&&t.join(' ').toLowerCase().includes(q)).map(([t,i])=>`<button class="it ${S[i]||''} ${i===cur?'on':''}" data-i="${i}"><span class="m n">${pad(i)}</span>${t[0]}<i class="d"></i></button>`).join('')||'<p class="sub">Нічого не знайдено</p>'}
+function det(){const t=T[cur],v=V[cur];$('#dt').innerHTML=`<div class="big">${pad(cur)}</div><h2 style="font-size:30px;margin-top:8px">${t[0]}</h2><div class="lb">Ядро відповіді</div>${bl(t[2])}${mem(cur)}<div class="row" style="margin-top:20px">${Object.keys(L).map(k=>`<button class="sb ${k} ${S[cur]===k?'on':''}" data-s="${k}">${L[k]}</button>`).join('')}${v?`<button data-go="${v}">Показати схему →</button>`:''}</div>`}
+$('#fl').innerHTML=[['all','Усі'],['new','Нові'],['ok','Вивчив'],['rp','Повторити'],['wk','Слабкі']].map(([k,n])=>`<button data-f="${k}" class="${k==='all'?'on':''}">${n}</button>`).join('');
+function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.hidden=s.id!==t);if(t==='rec'&&R.i<0)nq();sync()}
+// recall
+function nq(){clearInterval(R.tm);let p=T.map((_,i)=>i);const w=p.filter(i=>S[i]!=='ok');p=(w.length>1?w:p).filter(i=>i!==R.i);R.i=p[Math.random()*p.length|0];const t=T[R.i];
+$('#rec').innerHTML=`<div class="lb" style="margin-top:0">Відповідайте вголос · не підглядайте</div><div style="display:flex;gap:16px;align-items:center"><div class="big">${pad(R.i)}</div><div style="font-size:48px">${IC[R.i]}</div></div><h2 style="font-size:clamp(24px,5vw,38px);margin:8px 0">${t[0]}</h2><p class="sub">Підказка: ${t[1]}</p><div class="m" id="tt" style="font-size:28px">40 с</div><div class="tb"><b id="tf" style="width:100%"></b></div><div id="ra"></div><div class="row" style="margin-top:16px"><button data-r="show">Показати відповідь</button><button data-r="skip">Інше питання</button></div>`;
+const t0=Date.now();R.tm=setInterval(()=>{const s=Math.max(0,40-(Date.now()-t0)/1000);$('#tt').textContent=s>0?Math.ceil(s)+' с':'Час вийшов';$('#tf').style.width=s/40*100+'%';if(!s)clearInterval(R.tm)},100)}
+function act(a){const t=T[R.i];if(a==='skip')nq();else if(a==='show'){clearInterval(R.tm);$('#ra').innerHTML=`<div class="lb">Ядро відповіді</div>${bl(t[2])}${mem(R.i)}<div class="row"><button class="sb ok" data-r="ok">Відповів чітко</button><button class="sb wk" data-r="no">Треба підтягнути</button></div>`}else{set(R.i,a==='ok'?'ok':'wk');nq()}}
+// visuals
+function vis(v){cv=v;$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.vp').forEach(p=>p.hidden=p.id!=='v-'+v);sync()}
+const SX={ax:'Вісь світу — пряма через центр сфери, паралельна осі обертання Землі; перетинає сферу в полюсах світу P і P′. Її кут до горизонту дорівнює широті місця (тут 50°).',hz:'Математичний горизонт — велике коло, площина якого перпендикулярна до прямовисної лінії Z–Z′ (зеніт — надир).'};
+function hl(id){$$('.e').forEach(e=>e.classList.toggle('hl',e.classList.contains(id)));$('#sph').classList.toggle('dim',id!=='sp');$$('[data-h]').forEach(b=>b.classList.toggle('on',b.dataset.h===id));$('#sc').textContent={sp:T[3][2],eq:T[5][2],me:T[8][2],...SX}[id]}
+// kepler
+const KC=$('#kc'),kx=KC.getContext('2d');let kM=0,kl=0,ec=.6,kOn=0,kRun=0,kp=0;
+function kgo(){if(!kRun){kRun=1;kl=0;requestAnimationFrame(kep)}}
+function sync(){kOn=!$('#vz').hidden&&cv==='ke';if(kOn)kgo()}
+function kep(ts){if(!kOn){kRun=0;return}const dt=kl?Math.min(.05,(ts-kl)/1000):0;kl=ts;if(!kp)kM+=dt*.7;
+const w=Math.round(KC.clientWidth*devicePixelRatio);if(KC.width!==w){KC.width=w;KC.height=w*.625}
+kx.setTransform(KC.width/400,0,0,KC.width/400,0,0);kx.clearRect(0,0,400,250);
+const a=150,b=a*Math.sqrt(1-ec*ec),c=a*ec,cx=200,cy=125,sx=cx+c,mu=css('--mu'),ac=css('--ac'),tx=css('--tx'),rp=css('--rp');
+const E=m=>{let x=m+ec*Math.sin(m);for(let i=0;i<8;i++)x-=(x-ec*Math.sin(x)-m)/(1-ec*Math.cos(x));return x},P=m=>{const e=E(m);return[cx+a*Math.cos(e),cy-b*Math.sin(e),e]};
+const wd=(m,col)=>{kx.beginPath();kx.moveTo(sx,cy);for(let i=0;i<=14;i++){const[p,q]=P(m-.55+i*.55/14);kx.lineTo(p,q)}kx.closePath();kx.fillStyle=col;kx.globalAlpha=.4;kx.fill();kx.globalAlpha=1};
+kx.strokeStyle=mu;kx.lineWidth=1;kx.beginPath();kx.ellipse(cx,cy,a,b,0,0,7);kx.stroke();wd(kM+Math.PI,rp);wd(kM,ac);
+kx.fillStyle=ac;kx.beginPath();kx.arc(sx,cy,7,0,7);kx.fill();
+const[px,py,e]=P(kM);kx.strokeStyle=tx;kx.beginPath();kx.moveTo(sx,cy);kx.lineTo(px,py);kx.stroke();kx.fillStyle=tx;kx.beginPath();kx.arc(px,py,5,0,7);kx.fill();
+kx.fillStyle=mu;kx.font='10px ui-monospace,monospace';kx.fillText('перигелій',cx+a-34,cy+16);kx.fillText('афелій',cx-a-4,cy+16);kx.fillText('Сонце',sx-12,cy-12);if(ec>.25){kx.beginPath();kx.arc(cx-c,cy,3,0,7);kx.stroke();kx.fillText('F₂',cx-c-6,cy+16)}
+const r=1-ec*Math.cos(e);$('#kr').textContent='r = '+f2(r)+' а.о. · v = '+f2(Math.sqrt(2/r-1))+' v₀ (v₀ — колова швидкість)';requestAnimationFrame(kep)}
+$('#ei').oninput=e=>{ec=+e.target.value;$('#ev').textContent=f2(ec)};
+// moon
+const PH=['Молодик','Молодий Місяць','Перша чверть','Прибуваючий Місяць','Повня','Спадаючий Місяць','Остання чверть','Старий Місяць'],MN=['Місяць між Землею і Сонцем, до нас повернений темною стороною — не видно.','Тонкий серпик справа: «Р» — росте.','Освітлена права половина диска.','Освітлено понад половину диска справа.','Диск освітлений повністю.','Освітлено понад половину диска, світла частина зліва.','Освітлена ліва половина диска.','Тонкий серпик зліва: «С» — старіє.'];
+function moon(i,R=26){const th=(i>4?8-i:i)*Math.PI/4,rx=(R*Math.abs(Math.cos(th))).toFixed(1);return `<svg viewBox="0 0 60 60"><circle class="md" cx="30" cy="30" r="${R}"/><path class="ml" d="M30 ${30-R}A${R} ${R} 0 0 1 30 ${30+R}A${rx} ${R} 0 0 ${th<Math.PI/2?0:1} 30 ${30-R}Z"${i>4?' transform="translate(60 0) scale(-1 1)"':''}/></svg>`}
+function mo(i){$('#mg').innerHTML=PH.map((n,k)=>`<button class="mb ${k===i?'on':''}" data-ph="${k}" title="${n}">${moon(k)}</button>`).join('');$('#mc').innerHTML=`<div style="display:flex;gap:16px;align-items:center"><div style="width:110px;flex:none">${moon(i)}</div><div><h3>${i+1}. ${PH[i]}</h3><p class="m sub" style="margin:4px 0">доба ≈ ${(i*3.69).toFixed(1).replace('.',',')} з 29,5</p><p style="margin:0">${MN[i]}</p></div></div>`}
+// year
+const rad=Math.PI/180,dec=d=>{const w=2*Math.PI/365.24;return Math.asin(-.3978*Math.cos(w*(d+10)+.0334*Math.sin(w*(d-2))))/rad},fd=n=>(n<0?'−':'+')+Math.abs(n).toFixed(1).replace('.',',')+'°';let yd=79;
+$('#yp').setAttribute('d',[...Array(365)].map((_,i)=>(i?'L':'M')+(i/365*400).toFixed(1)+' '+(80-dec(i+1)*2.8).toFixed(1)).join(''));
+function yr(){const dl=dec(yd),H=Math.acos(Math.max(-1,Math.min(1,-Math.tan(50*rad)*Math.tan(dl*rad))))/rad*2/15,tm=Math.round(H*60),tag=Math.abs(dl)<.6?'Рівнодення: Сонце на небесному екваторі, день ≈ ніч.':Math.abs(dl)>23.3?'Сонцестояння: найбільша віддаль від екватора.':'';
+$('#ym').setAttribute('cx',yd/365*400);$('#ym').setAttribute('cy',80-dl*2.8);
+$('#yo').innerHTML=`<span class="m">${new Date(2026,0,yd).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})} · δ = ${fd(dl)} · h<sub>опівдні</sub> = ${(40+dl).toFixed(1).replace('.',',')}° · день ${Math.floor(tm/60)} год ${tm%60} хв</span><div class="dn"><b style="width:${H/24*100}%"></b></div>${tag}`}
+$('#yi').oninput=e=>{yd=+e.target.value;yr()};
+// quiz
+const Q=[['Вчення про вплив планет і зодіаку на долю людини — це…',['астрономія','астрологія','космологія'],1,'Це астрологія — псевдонаука без наукового підтвердження. Астрономія вивчає будову, рух і розвиток небесних тіл.'],
+['Світловий рік — одиниця…',['часу','відстані','швидкості'],1,'Це відстань: шлях світла у вакуумі за 1 юліанський рік (≈ 9,46·10¹² км).'],
+['1 а.о. приблизно дорівнює…',['150 млн км','9,46·10¹² км','384 тис. км'],0,'1 а.о. — середня відстань Земля–Сонце. 9,46·10¹² км — це світловий рік.'],
+['Яка доба триває в середньому ≈ 24 год 50 хв?',['сонячна','місячна','обидві по 24 год'],1,'Місячна доба довша, бо Місяць щодня зміщується по орбіті. Сонячна — у середньому 24 год.'],
+['Центр Сонця перетинає небесний екватор — це…',['рівнодення','сонцестояння','кульмінація'],0,'Рівнодення (20–21.03 і 22–23.09): δ = 0°. Сонцестояння — найбільша віддаль від екватора.'],
+['Літнє сонцестояння в Північній півкулі припадає на…',['21–22 грудня','20–21 червня','20–21 березня'],1,'20–21 червня: найдовший день і найкоротша ніч. 21–22 грудня — зимове, навпаки.'],
+['За 2-м законом Кеплера планета рухається швидше в…',['афелії','перигелії','однаково скрізь'],1,'Рівні площі за рівний час: біля Сонця (перигелій) — швидше, далі (афелій) — повільніше.'],
+['Велика піввісь орбіти збільшилась у 4 рази. Період зросте в…',['4 рази','8 разів','16 разів'],1,'T₁²/T₂² = a₁³/a₂³ → T ∝ a^(3/2); 4^(3/2) = 8.']];
+let qi=0,qs=0,qa=0;
+function qr(){qa=0;const x=Q[qi];$('#quiz').innerHTML=qi>=Q.length?`<div class="big">${qs}/${Q.length}</div><h2 style="margin:10px 0">${qs>=7?'Готові відповідати вголос.':qs>=5?'Непогано — повторіть слабкі пари.':'Поверніться до якорів пам’яті.'}</h2><button data-rs>Ще раз</button>`:`<div class="lb" style="margin-top:0">Питання ${qi+1}/${Q.length} · ${qs} б.</div><h3 style="font-size:24px;margin:8px 0 16px">${x[0]}</h3>${x[1].map((o,j)=>`<button class="qo" data-o="${j}">${o}</button>`).join('')}<div id="qe"></div>`}
+function ans(k){if(qa)return;qa=1;const x=Q[qi];if(k===x[2])qs++;$$('.qo').forEach((b,j)=>{const c=j===x[2]?'okb':j===k?'wkb':'';if(c)b.classList.add(c)});$('#qe').innerHTML=`<p class="anc" style="margin:12px 0"><b>${k===x[2]?'Вірно.':'Помилка.'}</b> ${x[3]}</p><button data-nx>Далі →</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.i){cur=+d.i;list();det()}else if(d.s)set(cur,d.s);else if(d.t)tab(d.t);
+else if(d.f){flt=d.f;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));list()}
+else if(d.go){tab('vz');vis(d.go)}else if(d.v)vis(d.v);else if(d.h)hl(d.h);else if(d.ph)mo(+d.ph);
+else if(d.d){$('#yi').value=yd=+d.d;yr()}else if(d.r)act(d.r);else if(d.o)ans(+d.o);
+else if('pa' in d){kp=!kp;b.textContent=kp?'Продовжити':'Пауза'}
+else if('nx' in d){qi++;qr()}else if('rs' in d){qi=0;qs=0;Q.sort(()=>Math.random()-.5);qr()}});
+$('#vz .row').insertAdjacentHTML('beforeend',`<button data-v='sc'>Масштаби: а.о. і св. рік</button><button data-v='dy'>Доба і календарі</button>`);
+$('#sph').insertAdjacentHTML('beforeend',`<text class='e eq' x='66' y='150'>Пн півкуля</text><text class='e eq' x='150' y='280'>Пд півкуля</text>`);
+$('#v-ke').insertAdjacentHTML('beforeend',`<ul class=bl><li><b>1-й:</b> орбіта — еліпс, Сонце в одному з фокусів (F₁, F₂)</li><li><b>2-й:</b> рівні площі за рівний час → швидше в перигелії</li><li><b>3-й:</b> <b class=k>T₁² / T₂² = a₁³ / a₂³</b> — чим далі планета, тим довший рік. Марс: a ≈ 1,52 а.о. → T² = 1,52³ ≈ 3,5 → <b class=k>T ≈ 1,87 року</b>.</li></ul>`);
+$('#vz').insertAdjacentHTML('beforeend',`<div class='vp c' id='v-sc' hidden><svg id='scs' class='v' viewBox='0 0 400 220'></svg><ul class=bl><li>1 <b class=k>а.о.</b> ≈ <b class=k>150 млн км</b> (Земля–Сонце, світло ≈ 8,3 хв)</li><li>1 світловий рік — шлях світла за 1 юліанський рік ≈ <b class=k>9,46·10¹² км</b> ≈ <b class=k>63 241 а.о.</b> ≈ <b class=k>0,307 пк</b></li><li class=sub>Шкала логарифмічна: кожен поділ — ×10. Не плутай: а.о. — для планет, світловий рік — для зірок.</li></ul></div><div class='vp c' id='v-dy' hidden><svg class='v' viewBox='0 0 400 200'><circle cx='110' cy='100' r='90' fill='none' style='stroke:var(--mu);stroke-dasharray:3 4'/><circle class='md' cx='110' cy='100' r='26'/><text x='110' y='104' text-anchor='middle'>Земля</text><line x1='110' y1='100' x2='200' y2='100' style='stroke:var(--tx)'/><line x1='110' y1='100' x2='197.7' y2='79.8' style='stroke:var(--ac);stroke-dasharray:3 3'/><path d='M170 100A60 60 0 0 0 168.5 86.5' fill='none' style='stroke:var(--ac);stroke-width:2'/><circle class=o cx='200' cy='100' r='6'/><circle cx='197.7' cy='79.8' r='6' style='fill:var(--ac)'/><text x='212' y='108'>Місяць, 0 год</text><text x='212' y='76'>Місяць, +24 год</text><text class=o x='224' y='92'>≈13° ≈ 50 хв</text></svg><ul class=bl><li>Сонячна доба ≈ <b class=k>24 год</b></li><li>Місячна доба ≈ <b class=k>24 год 50 хв</b>: Місяць щодня зміщується на ≈ 13° за орбітою, тож Землі треба довернутися ще ≈ 50 хв.</li></ul><div class=mem><div class=a><b>Сонячний</b>За рухом Землі навколо Сонця (григоріанський).</div><div class=x><b>Місячний</b>За фазами Місяця: 12 місяців ≈ 354 доби.</div><div class=n><b>Місячно-сонячний</b>Обидва цикли + додатковий місяць.</div></div></div>`);
+{let s=`<line x1='20' x2='380' y1='110' y2='110' style='stroke:var(--mu)'/><text x='380' y='100' text-anchor='end'>а.о. →</text>`;['1','10','10²','10³','10⁴','10⁵','10⁶'].forEach((t,k)=>s+=`<text x='${20+k*60}' y='128' text-anchor='middle'>${t}</text>`);
+[[1,'1 а.о. · Земля–Сонце',70,8,'start'],[30,'Нептун ≈ 30 а.о.',150,0,'middle'],[63241,'1 св. рік ≈ 63 241 а.о.',70,0,'end'],[206265,'1 пк ≈ 3,26 св. р.',150,0,'middle'],[268775,'Проксима Центавра ≈ 4,2 св. р.',40,392,'end']].forEach(([v,n,y,t,a])=>{const x=20+Math.log10(v)*60;s+=`<line x1='${x}' x2='${x}' y1='110' y2='${y}' style='stroke:var(--ac)'/><circle cx='${x}' cy='110' r='4' style='fill:var(--ac)'/><text class=o x='${t||x}' y='${y<110?y-6:y+12}' text-anchor='${a}'>${n}</text>`});$('#scs').innerHTML=s}
+{let s=`<circle cx='210' cy='210' r='75' fill='none' style='stroke:var(--mu);stroke-dasharray:3 4'/><circle class='md' cx='210' cy='210' r='16'/><text x='210' y='214' text-anchor='middle' style='font-size:9px'>Земля</text><text x='8' y='20'>☀ світло Сонця →</text>`;
+PH.forEach((n,k)=>{const a=k*Math.PI/4,c=Math.cos(a),d=Math.sin(a),x=210-75*c,y=210+75*d,X=210-135*c,Y=210+135*d;s+=`<circle class='md' cx='${x}' cy='${y}' r='11'/><path class='ml' d='M${x} ${y-11}A11 11 0 0 0 ${x} ${y+11}Z'/>`+moon(k).replace('<svg ',`<svg x='${X-20}' y='${Y-20}' width='40' height='40' `)+`<text x='${X}' y='${Y+32}' text-anchor='middle' style='font-size:9px'>${k+1}. ${n}</text>`});
+$('#v-mo').insertAdjacentHTML('afterbegin',`<svg class='v' viewBox='0 0 420 420' style='max-width:520px;margin:auto'>${s}</svg>`)}
+function paint(c,kd,seed,W,H){c.width=W;c.height=H;const x=c.getContext('2d');let s=seed*7919+13;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const[nb,bd,mn,hz]={neb:[1,0,0,0],sky:[.5,1,0,0],hor:[.5,1,0,1],moon:[.6,1,1,1],sun:[.4,.6,0,2],dawn:[.5,.6,0,3]}[kd];
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03050a');g.addColorStop(1,hz>1?'#1b1410':hz?'#0b1626':'#070b14');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.globalCompositeOperation='lighter';const pal=['40,130,160','30,70,140','190,110,20','150,50,40','20,110,100'];
+for(let k=0;k<nb*26;k++){const cx=r()*W,cy=r()*H*.8,R=(.12+r()*.3)*Math.max(W,H)*.5,col=pal[r()*(hz>1?3:5)|0],a=.03+r()*.07;g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(cx-R,cy-R,2*R,2*R)}
+if(bd)for(let k=0;k<16;k++){const t=r(),cx=W*t,cy=H*(.9-.8*t),R=H*.32;g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,'rgba(170,190,220,.045)');g.addColorStop(1,'rgba(170,190,220,0)');x.fillStyle=g;x.fillRect(cx-R,cy-R,2*R,2*R)}
+const n=W*H/(hz>1?1800:1100)|0;for(let k=0;k<n;k++){let px=r()*W,py=r()*H*(hz?.88:1);if(bd&&r()<.5){const t=r();px=W*t+(r()+r()-1)*H*.25;py=H*(.9-.8*t)+(r()+r()-1)*H*.25}const m=r(),rad=.3+m*m*m*1.3,cs=['255,255,255','200,220,255','255,235,200'][r()*3|0];x.fillStyle=`rgba(${cs},${.35+r()*.65})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();if(m>.985){g=x.createRadialGradient(px,py,0,px,py,9);g.addColorStop(0,`rgba(${cs},.5)`);g.addColorStop(1,`rgba(${cs},0)`);x.fillStyle=g;x.fillRect(px-9,py-9,18,18)}}
+x.globalCompositeOperation='source-over';
+if(mn){const R0=Math.min(W,H)*.2,mx=W*.74,my=H*.32;g=x.createRadialGradient(mx,my,R0*.9,mx,my,R0*4);g.addColorStop(0,'rgba(210,225,255,.28)');g.addColorStop(1,'rgba(210,225,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);g=x.createRadialGradient(mx-R0*.3,my-R0*.3,R0*.1,mx,my,R0);g.addColorStop(0,'#f6f2e6');g.addColorStop(1,'#b8b3a3');x.save();x.beginPath();x.arc(mx,my,R0,0,7);x.clip();x.fillStyle=g;x.fillRect(mx-R0,my-R0,2*R0,2*R0);for(let k=0;k<14;k++){const a=r()*6.28,d=Math.sqrt(r())*R0*.85,rr=R0*(.08+r()*.2);x.fillStyle=`rgba(90,88,80,${.12+r()*.18})`;x.beginPath();x.ellipse(mx+Math.cos(a)*d,my+Math.sin(a)*d,rr,rr*(.6+r()*.4),r()*3,0,7);x.fill()}x.fillStyle='rgba(4,6,11,.9)';x.fillRect(mx-R0,my-R0,R0,2*R0);x.fillStyle=g;x.beginPath();x.ellipse(mx,my,R0*.35,R0,0,0,7);x.fill();x.restore()}
+if(hz){if(hz>1){const sx=W*(hz===2?.3:.5),sy=H*.88;g=x.createRadialGradient(sx,sy,0,sx,sy,H*1.1);g.addColorStop(0,'rgba(255,190,90,.75)');g.addColorStop(.25,'rgba(200,100,30,.3)');g.addColorStop(1,'rgba(200,100,30,0)');x.fillStyle=g;x.fillRect(0,0,W,H);if(hz===2){x.fillStyle='#fff3c8';x.beginPath();x.arc(sx,sy,H*.05,0,7);x.fill()}}else{g=x.createLinearGradient(0,H*.6,0,H);g.addColorStop(0,'rgba(40,120,140,0)');g.addColorStop(1,'rgba(40,120,140,.28)');x.fillStyle=g;x.fillRect(0,H*.6,W,H*.4)}x.fillStyle='#03050a';x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=6){x.lineTo(i,H*.9-Math.sin(i/W*5+seed)*H*.035-Math.sin(i/W*13+seed*2)*H*.02-Math.sin(i/W*31)*H*.008)}x.lineTo(W,H);x.fill()}}
+const KIND=['neb','neb','sky','sky','sky','hor','sun','neb','hor','moon','moon','sun','dawn','dawn','moon'];
+document.body.insertAdjacentHTML('afterbegin','<canvas id=skc></canvas><div id=ov></div>');$('header').insertAdjacentHTML('afterbegin','<canvas id=bnc></canvas>');
+function drawBg(){paint($('#skc'),'sky',7,Math.min(innerWidth,1600),Math.min(innerHeight,1000));paint($('#bnc'),'moon',3,Math.min($('header').offsetWidth,1400),$('header').offsetHeight)}
+drawBg();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;drawBg()}});
+const _det=det,_nq=nq;
+det=function(){_det();$('#dt').insertAdjacentHTML('afterbegin','<canvas class=th></canvas>');paint($('#dt .th'),KIND[cur],cur+1,800,200)};
+nq=function(){_nq();$('#rec').insertAdjacentHTML('afterbegin','<canvas class=th></canvas>');paint($('#rec .th'),KIND[R.i],R.i+1,800,200)};
+$('#q').oninput=list;list();det();prog();hl('sp');mo(0);yr();qr();
+</script></body></html>
